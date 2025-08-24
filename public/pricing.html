@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScriptCraft AI - Pricing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-3 mb-6 md:mb-0">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-podcast text-purple-600 text-2xl"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold">ScriptCraft AI</h1>
+                </div>
+                <nav class="flex space-x-6">
+                    <a href="home.html" class="hover:text-purple-200 transition-colors">Home</a>
+                    <a href="features.html" class="hover:text-purple-200 transition-colors">Features</a>
+                    <a href="pricing.html" class="hover:text-purple-200 transition-colors">Pricing</a>
+                    <a href="contact.html" class="hover:text-purple-200 transition-colors">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Pricing Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold text-gray-800 mb-12">Pricing Plans</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg card-hover">
+                    <h3 class="text-2xl font-bold mb-4">Basic</h3>
+                    <p class="text-4xl font-extrabold mb-4">$9<span class="text-lg font-normal">/month</span></p>
+                    <ul class="text-gray-600 mb-6 space-y-2">
+                        <li>AI Script Generation</li>
+                        <li>Up to 5 scripts/month</li>
+                        <li>Email support</li>
+                    </ul>
+                    <a href="contact.html" class="bg-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-purple-700 transition-colors">
+                        Choose Plan
+                    </a>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg card-hover border-2 border-purple-600">
+                    <h3 class="text-2xl font-bold mb-4">Pro</h3>
+                    <p class="text-4xl font-extrabold mb-4">$29<span class="text-lg font-normal">/month</span></p>
+                    <ul class="text-gray-600 mb-6 space-y-2">
+                        <li>Unlimited scripts</li>
+                        <li>Custom tones & formats</li>
+                        <li>Priority support</li>
+                    </ul>
+                    <a href="contact.html" class="bg-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-purple-700 transition-colors">
+                        Choose Plan
+                    </a>
+                </div>
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg card-hover">
+                    <h3 class="text-2xl font-bold mb-4">Enterprise</h3>
+                    <p class="text-4xl font-extrabold mb-4">Custom</p>
+                    <ul class="text-gray-600 mb-6 space-y-2">
+                        <li>Team access</li>
+                        <li>Advanced integrations</li>
+                        <li>Dedicated support</li>
+                    </ul>
+                    <a href="contact.html" class="bg-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-purple-700 transition-colors">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

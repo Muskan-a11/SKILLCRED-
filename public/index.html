@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScriptCraft AI - AI Podcast Script Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white">
+        <div class="container mx-auto px-6 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-3 mb-6 md:mb-0">
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center">
+                        <i class="fas fa-podcast text-purple-600 text-2xl"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold">ScriptCraft AI</h1>
+                </div>
+                <nav class="flex space-x-6">
+                    <a href="home.html" class="hover:text-purple-200 transition-colors">Home</a>
+                    <a href="features.html" class="hover:text-purple-200 transition-colors">Features</a>
+                    <a href="pricing.html" class="hover:text-purple-200 transition-colors">Pricing</a>
+                    <a href="contact.html" class="hover:text-purple-200 transition-colors">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-5xl font-bold mb-6">Transform Your Ideas into Professional Podcast Scripts</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">
+                AI-powered script generation that saves you time and helps you create engaging, professional podcast content in minutes.
+            </p>
+            <div class="flex justify-center space-x-4">
+                <button  class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors"><a href="get.html">Get Started</a>
+                   
+                </button>
+                <button  class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition-colors"><a href="view.html">View Demo</a>
+      
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Generator Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-bold text-gray-800 mb-4">Generate Your Podcast Script</h3>
+                <p class="text-xl text-gray-600">Fill in the details below and let AI craft your perfect script</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <!-- Input Form -->
+                <div class="bg-gray-50 p-8 rounded-2xl shadow-lg card-hover">
+                    <form id="scriptForm" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Podcast Topic *</label>
+                            <input type="text" id="topic" placeholder="e.g., Artificial Intelligence in Healthcare" required
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Podcast Tone</label>
+                            <select id="tone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                                <option value="professional">Professional</option>
+                                <option value="casual">Casual & Conversational</option>
+                                <option value="educational">Educational</option>
+                                <option value="entertaining">Entertaining & Humorous</option>
+                                <option value="inspirational">Inspirational</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Duration (minutes)</label>
+                            <input type="number" id="duration" min="5" max="120" value="30" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Target Audience</label>
+                            <input type="text" id="audience" placeholder="e.g., Tech enthusiasts, Beginners" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Key Points to Include</label>
+                            <textarea id="keyPoints" rows="3" placeholder="List the main points you want to cover..." 
+                                     class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full gradient-bg text-white py-4 rounded-lg font-semibold hover:opacity-90 transition-opacity">
+                            Generate Script
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Preview/Result -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200 card-hover">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="text-2xl font-bold text-gray-800">Generated Script</h4>
+                        <div class="flex space-x-2">
+                            <button id="copyBtn" class="p-2 text-gray-600 hover:text-purple-600 transition-colors">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <button id="downloadBtn" class="p-2 text-gray-600 hover:text-purple-600 transition-colors">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="loading" class="hidden text-center py-12">
+                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto mb-4"></div>
+                        <p class="text-gray-600">Crafting your perfect script...</p>
+                    </div>
+
+                    <div id="result" class="hidden bg-gray-50 p-6 rounded-lg max-h-96 overflow-y-auto">
+                        <div id="sourceBadge" class="inline-block px-3 py-1 bg-purple-100 text-purple-800 text-sm rounded-full mb-4"></div>
+                        <div class="prose prose-purple max-w-none">
+                            <div id="scriptContent"></div>
+                        </div>
+                    </div>
+
+                    <div id="placeholder" class="text-center py-12">
+                        <div class="w-24 h-24 mx-auto mb-6 bg-purple-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-microphone-alt text-purple-600 text-3xl"></i>
+                        </div>
+                        <p class="text-gray-600">Your generated script will appear here</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Status -->
+    <div id="apiStatus" class="fixed bottom-4 right-4 bg-gray-800 text-white px-4 py-2 rounded-lg text-sm hidden">
+        <span class="inline-block w-2 h-2 bg-red-500 rounded-full mr-2"></span>
+        <span>API Status: Checking...</span>
+    </div>
+
+    <script>
+        // Check API status on load
+        async function checkAPIStatus() {
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+                
+                const statusEl = document.getElementById('apiStatus');
+                const dotEl = statusEl.querySelector('span:first-child');
+                const textEl = statusEl.querySelector('span:last-child');
+                
+                statusEl.classList.remove('hidden');
+                
+                if (data.status === 'OK') {
+                    dotEl.className = 'inline-block w-2 h-2 bg-green-500 rounded-full mr-2';
+                    textEl.textContent = data.hasOpenAIKey 
+                        ? 'API Status: Connected to OpenAI' 
+                        : 'API Status: Using mock generation';
+                } else {
+                    dotEl.className = 'inline-block w-2 h-2 bg-red-500 rounded-full mr-2';
+                    textEl.textContent = 'API Status: Offline';
+                }
+            } catch (error) {
+                console.error('API status check failed:', error);
+            }
+        }
+
+        // Form submission
+        document.getElementById('scriptForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const topic = document.getElementById('topic').value;
+            const tone = document.getElementById('tone').value;
+            const duration = document.getElementById('duration').value;
+            const audience = document.getElementById('audience').value;
+            const keyPoints = document.getElementById('keyPoints').value;
+
+            // Show loading state
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('result').classList.add('hidden');
+            document.getElementById('placeholder').classList.add('hidden');
+
+            try {
+                const response = await fetch('/api/generate-script', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        topic,
+                        tone,
+                        duration,
+                        audience,
+                        keyPoints
+                    })
+                });
+
+                const data = await response.json();
+                
+                // Display the script
+                document.getElementById('scriptContent').innerHTML = data.script.replace(/\n/g, '<br>');
+                document.getElementById('sourceBadge').textContent = `Generated with ${data.source}`;
+                
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('result').classList.remove('hidden');
+
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loading').classList.add('hidden');
+                alert('Error generating script. Please try again.');
+            }
+        });
+
+        // Copy to clipboard
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            const scriptText = document.getElementById('scriptContent').innerText;
+            navigator.clipboard.writeText(scriptText).then(() => {
+                alert('Script copied to clipboard!');
+            });
+        });
+
+        // Download as text file
+        document.getElementById('downloadBtn').addEventListener('click', function() {
+            const scriptText = document.getElementById('scriptContent').innerText;
+            const blob = new Blob([scriptText], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'podcast-script.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        // Check API status on page load
+        checkAPIStatus();
+    </script>
+</body>
+</html>

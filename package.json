@@ -1,0 +1,23 @@
+{
+  "name": "ai-podcast-script-generator",
+  "version": "1.0.0",
+  "description": "AI-powered podcast script generator with full-stack implementation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "openai": "^4.20.1",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "keywords": ["ai", "podcast", "script", "generator"],
+  "author": "ScriptCraft AI",
+  "license": "MIT"
+}
